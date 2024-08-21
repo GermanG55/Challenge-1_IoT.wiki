@@ -60,8 +60,11 @@ Los retos que mas nos afecto no fue en si un asunto de programar ni nada de eso 
 ## anexos
 
 #include "DHT.h"             // Incluye la biblioteca para el sensor DHT
+
 #include "LiquidCrystal_I2C.h" // Incluye la biblioteca para pantallas LCD I2C
+
 #include <Wire.h>           // Incluye la biblioteca para comunicación I2C
+
 #include <ESP32Servo.h>     // Incluye la biblioteca para controlar servomotores en ESP32
 
 // Definiciones de pines
