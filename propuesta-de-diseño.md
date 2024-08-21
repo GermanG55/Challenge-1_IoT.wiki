@@ -44,14 +44,6 @@ Este sistema controla las condiciones dentro de una incubadora neonatal en la Cl
 
 El sistema automatizado para incubadoras neonatales demostró ser eficaz en mantener un ambiente perfecto para el neonato, monitoreando continuamente la temperatura y humedad, con visualización en tiempo real a través de una pantalla LCD. La integración de un LED, un buser y un servomotor proporciona un control dinámico, indicando cuando las condiciones son subóptimas y ajustando la humedad y temperatura hasta que se alcanza el nivel adecuado.
 
-## Autoevaluación
-
-Para nuestra autoevaluación creo que lo hicimos muy bien en general ya que usando los recursos y el tiempo disponibles se logro una propuesta que cumple con las especificaciones del proyecto implementado lo aprendido en clase y conocimientos de semestres pasados, cada mienmbro desempeño su papel como se esperaba de el tambien es importante recalcar que el sistema debe hacerce algunas mejoras de hardware y software pero igual esta bien en general.  
-
-## Retos encontrados durante el desarrollo
-
-Los retos que mas nos afecto no fue en si un asunto de programar ni nada de eso sino que los componentes que usamos eran propiedad de la universidad lo que dificulto trabajar con ello ya que teníamos horarios y tiempo limitado para usar los componentes y trabajar con ellos lo que causo que el proyecto se estancara un poco y  como segundo reto fue el de conectar la bombilla que se usaría para controlar la temperatura no se logro conectar como queríamos al sistema del esp32.
-
 ## Referencias
 -Proyectos com ESP32 y LoRa (2018) "https://books.google.es/bookshl=es&lr=&id=Doi0DwAAQBAJ&oi=fnd&pg=PT4&dq=esp32&ots=mCjsDiuOom&sig=dbsjbMKXVLvasn2l1LdaTmvOxUE#v=onepage&q=esp32&f=false"
 
