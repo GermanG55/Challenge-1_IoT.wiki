@@ -59,90 +59,107 @@ Los retos que mas nos afecto no fue en si un asunto de programar ni nada de eso 
 
 ## anexos
 
-#include "DHT.h"
-#include "LiquidCrystal_I2C.h"
-#include <Wire.h>
-#include <ESP32Servo.h>
+#include "DHT.h"             // Incluye la biblioteca para el sensor DHT
+#include "LiquidCrystal_I2C.h" // Incluye la biblioteca para pantallas LCD I2C
+#include <Wire.h>           // Incluye la biblioteca para comunicación I2C
+#include <ESP32Servo.h>     // Incluye la biblioteca para controlar servomotores en ESP32
 
-#define DHTPIN 4
-#define DHTTYPE DHT11
-#define NEONATO_TEMP_PIN 19
+// Definiciones de pines
+#define DHTPIN 4            // Pin al que está conectado el sensor DHT11
+#define DHTTYPE DHT11       // Tipo de sensor DHT (DHT11)
+#define NEONATO_TEMP_PIN 19 // Pin para medir la temperatura axilar
 
-DHT dht(DHTPIN, DHTTYPE); 
+// Inicializa el objeto para el sensor DHT
+DHT dht(DHTPIN, DHTTYPE);
 
-#define SDA 13
-#define SCL 14
+// Definiciones para I2C
+#define SDA 13              // Pin SDA para I2C
+#define SCL 14              // Pin SCL para I2C
 
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+// Inicializa el objeto para la pantalla LCD
+LiquidCrystal_I2C lcd(0x27, 16, 2); // Dirección I2C 0x27, 16 columnas y 2 filas
 
-const int ledPin = 5; 
-const int servoPin = 32; 
+// Definiciones de pines para LED y servomotor
+const int ledPin = 5;      // Pin para el LED
+const int servoPin = 32;   // Pin para el servomotor
 
+// Inicializa el objeto para el servomotor
 Servo humidityServo;
 
 void setup() {
+  // Configuración de la comunicación I2C
   Wire.begin(SDA, SCL);
-  
+
+  // Inicializa la pantalla LCD y enciende la retroiluminación
   lcd.init();
   lcd.backlight();
-  
+
+  // Inicializa el sensor DHT
   dht.begin();
-  
+
+  // Configura los pines como salida o entrada
   pinMode(ledPin, OUTPUT);
   pinMode(NEONATO_TEMP_PIN, INPUT);
-  
-  humidityServo.attach(servoPin); 
-  
+
+  // Conecta el servomotor al pin especificado
+  humidityServo.attach(servoPin);
+
+  // Mensaje inicial en la pantalla LCD
   lcd.setCursor(0, 0);
   lcd.print("Iniciando...");
-  delay(2000);
+  delay(2000); // Espera de 2 segundos
 }
 
 void loop() {
+  // Lee la humedad y la temperatura del sensor DHT
   float H = dht.readHumidity();
   float T = dht.readTemperature();
-  
+
+  // Lee la temperatura axilar (convierte la lectura analógica a grados Celsius)
   float axillaryTemp = analogRead(NEONATO_TEMP_PIN) * (5.0 / 1023.0) * 100.0;
 
+  // Verifica si hay un error en la lectura del sensor DHT
   if (isnan(H) || isnan(T)) {
     lcd.setCursor(0, 0);
     lcd.print("Error en DHT");
-    digitalWrite(ledPin, HIGH);
-    return;
+    digitalWrite(ledPin, HIGH); // Enciende el LED en caso de error
+    return; // Sale de la función loop
   }
 
   // Verifica si la temperatura axilar está dentro del rango seguro
   bool isTempAxillarySafe = (axillaryTemp >= 36.5 && axillaryTemp <= 37.5);
-  bool conditionsMet = 
-    (T >= axillaryTemp + 1.5) && 
-    (H >= 70 && H <= 100) &&
-    isTempAxillarySafe;
 
+  // Condiciones para encender el LED y ajustar el servomotor
+  bool conditionsMet = (T >= axillaryTemp + 1.5) && (H >= 70 && H <= 100) && isTempAxillarySafe;
+
+  // Si se cumplen las condiciones, apaga el LED y ajusta el servomotor
   if (conditionsMet) {
-    digitalWrite(ledPin, LOW);
-    humidityServo.write(0); 
+    digitalWrite(ledPin, LOW); // Apaga el LED
+    humidityServo.write(0);    // Ajusta el servomotor a 0 grados
   } else {
-    digitalWrite(ledPin, HIGH);
+    digitalWrite(ledPin, HIGH); // Enciende el LED
     if (H < 70 && !isTempAxillarySafe) {
-      humidityServo.write(90); 
-      delay(1000); 
-      humidityServo.write(0); 
-      delay(1000); 
+      humidityServo.write(90); // Ajusta el servomotor a 90 grados
+      delay(1000);             // Espera de 1 segundo
+      humidityServo.write(0);  // Vuelve a ajustar el servomotor a 0 grados
+      delay(1000);             // Espera de 1 segundo
     }
   }
 
+  // Muestra la temperatura y la humedad en la pantalla LCD
   lcd.setCursor(0, 0);
   lcd.print("Temp: ");
   lcd.print(T);
   lcd.print(" C");
-  
+
   lcd.setCursor(0, 1);
   lcd.print("Hum: ");
   lcd.print(H);
   lcd.print(" %");
 
-  delay(1000);
+  delay(1000); // Espera de 1 segundo antes de la siguiente lectura
 }
+
 
 
 
