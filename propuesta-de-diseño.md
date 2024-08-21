@@ -46,7 +46,7 @@ El sistema automatizado para incubadoras neonatales demostró ser eficaz en mant
 
 ## autoevaluación
 
-Para nuestra autoevaluación creo que lo hicimos muy bien en general ya que usando los recursos y el tiempo disponibles se logro una propuesta que cumple con las especificaciones del proyecto implementado lo aprendido en clase y conocimientos de semestres pasados, cada mienmbro desempeño su papel como se esperaba de el tambien es importante recalcar que  
+Para nuestra autoevaluación creo que lo hicimos muy bien en general ya que usando los recursos y el tiempo disponibles se logro una propuesta que cumple con las especificaciones del proyecto implementado lo aprendido en clase y conocimientos de semestres pasados, cada mienmbro desempeño su papel como se esperaba de el tambien es importante recalcar que el sistema debe hacerce algunas mejoras de hardware y software pero igual esta bien en general.  
 
 ## retos encontrados durante el desarrollo
 
