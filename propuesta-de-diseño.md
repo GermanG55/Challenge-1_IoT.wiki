@@ -199,14 +199,23 @@ void loop() {
   // Muestra la temperatura y la humedad en la pantalla LCD
 
   lcd.setCursor(0, 0);
+
   lcd.print("Temp: ");
+
   lcd.print(T);
+
   lcd.print(" C");
+
   lcd.setCursor(0, 1);
+
   lcd.print("Hum: ");
+
   lcd.print(H);
+
   lcd.print(" %");
+
   delay(1000); // Espera de 1 segundo antes de la siguiente lectura
+
 }
 
 
