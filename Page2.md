@@ -53,6 +53,8 @@ Para nuestra autoevaluación creo que lo hicimos muy bien en general ya que usan
 Los retos que mas nos afecto no fue en si un asunto de programar ni nada de eso sino que los componentes que usamos eran propiedad de la universidad lo que dificulto trabajar con ello ya que teníamos horarios y tiempo limitado para usar los componentes y trabajar con ellos lo que causo que el proyecto se estancara un poco y  como segundo reto fue el de conectar la bombilla que se usaría para controlar la temperatura no se logro conectar como queríamos al sistema del esp32.
 
 ## referencias
+-Proyectos com ESP32 y LoRa (2018) "https://books.google.es/bookshl=es&lr=&id=Doi0DwAAQBAJ&oi=fnd&pg=PT4&dq=esp32&ots=mCjsDiuOom&sig=dbsjbMKXVLvasn2l1LdaTmvOxUE#v=onepage&q=esp32&f=false"
+-Using the ESP32 Microcontroller for Data Processing (2020) "https://ieeexplore.ieee.org/abstract/document/8765944"
 
 ## anexos
 
