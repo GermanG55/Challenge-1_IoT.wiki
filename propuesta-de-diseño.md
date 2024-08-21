@@ -68,15 +68,21 @@ Los retos que mas nos afecto no fue en si un asunto de programar ni nada de eso 
 #include <ESP32Servo.h>     // Incluye la biblioteca para controlar servomotores en ESP32
 
 // Definiciones de pines
+
 #define DHTPIN 4            // Pin al que está conectado el sensor DHT11
+
 #define DHTTYPE DHT11       // Tipo de sensor DHT (DHT11)
+
 #define NEONATO_TEMP_PIN 19 // Pin para medir la temperatura axilar
 
 // Inicializa el objeto para el sensor DHT
+
 DHT dht(DHTPIN, DHTTYPE);
 
 // Definiciones para I2C
+
 #define SDA 13              // Pin SDA para I2C
+
 #define SCL 14              // Pin SCL para I2C
 
 // Inicializa el objeto para la pantalla LCD
